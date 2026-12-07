@@ -41,6 +41,13 @@ process BUSCO {
         set -u
     fi
 
+    if [ -z "\${AUGUSTUS_CONFIG_PATH:-}" ]; then
+        if [ -f /opt/conda/etc/conda/activate.d/augustus.sh ]; then
+            . /opt/conda/etc/conda/activate.d/augustus.sh
+        fi
+    fi
+    : "\${AUGUSTUS_CONFIG_PATH:?Augustus configuration was not initialized}"
+
     # If the augustus config directory is not writable, then copy to writeable area
     if [ ! -w "\${AUGUSTUS_CONFIG_PATH}" ]; then
         # Create writable tmp directory for augustus
