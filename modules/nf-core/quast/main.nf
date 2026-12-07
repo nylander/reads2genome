@@ -3,12 +3,12 @@ process QUAST {
 
     // modifies input and output directory handling
 
-    conda "bioconda::quast=5.2.0" 
+    conda "bioconda::quast=5.3.0 conda-forge::python=3.11"
     //container "${ workflow.containerEngine == 'singularity' && !task.ext.singularity_pull_docker_container ?
     //    'https://depot.galaxyproject.org/singularity/quast:5.2.0--py39pl5321h2add14b_1' :
     //    'biocontainers/quast:5.2.0--py39pl5321h2add14b_1' }"
-    // Pin quast to python 3.11
-    container 'oras://community.wave.seqera.io/library/quast_python:470cd77368bba8ac'
+    // Pin quast 5.3.0 to python 3.11
+    container 'oras://community.wave.seqera.io/library/quast_python:0c0f319fb0e89e7a'
 
     input:
     path("*")
