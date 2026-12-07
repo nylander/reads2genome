@@ -6,8 +6,9 @@ process SPADES {
     //container "${ workflow.containerEngine == 'singularity' && !task.ext.singularity_pull_docker_container ?
     //    'https://depot.galaxyproject.org/singularity/spades:3.15.5--h95f258a_1' :
     //    'biocontainers/spades:3.15.5--h95f258a_1' }"
-    //container 'oras://community.wave.seqera.io/library/spades:3.15.5--f421d0adc7eb745b'
-    container 'oras://community.wave.seqera.io/library/spades:4.3.0--2b7e4f3176e5aee8'
+    //container 'oras://community.wave.seqera.io/library/spades:4.3.0--2b7e4f3176e5aee8'
+    //Note: Need to pin python v3.11 with spades v3.15.5
+    container 'oras://community.wave.seqera.io/library/spades_python:5676cafd08291135'
 
     input:
     tuple val(meta), path(reads)
