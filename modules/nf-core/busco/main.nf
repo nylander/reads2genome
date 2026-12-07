@@ -4,11 +4,12 @@ process BUSCO {
 
     // required lineage parameter to lower memory requirements than the full auto selection, nothing modified but note this
 
-    conda "bioconda::busco=5.4.3"
+    conda 'bioconda::busco=5.4.3 conda-forge::python=3.10'
     //container "${ workflow.containerEngine == 'singularity' && !task.ext.singularity_pull_docker_container ?
     //    'https://depot.galaxyproject.org/singularity/busco:5.4.3--pyhdfd78af_0':
     //    'biocontainers/busco:5.4.3--pyhdfd78af_0' }"
-    container 'oras://community.wave.seqera.io/library/busco:5.4.3--858ffd39a8ed9914'
+    // Pin python version 3.10 with busco 5.4.3
+    container 'oras://community.wave.seqera.io/library/busco_python:ffb730a07354658e'
 
     input:
     tuple val(meta), path('tmp_input/*')
