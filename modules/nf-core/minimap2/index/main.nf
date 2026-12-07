@@ -6,7 +6,7 @@ process MINIMAP2_INDEX {
     //container "${ workflow.containerEngine == 'singularity' && !task.ext.singularity_pull_docker_container ?
     //    'https://depot.galaxyproject.org/singularity/minimap2:2.24--h7132678_1' :
     //    'biocontainers/minimap2:2.24--h7132678_1' }"
-    container oras://community.wave.seqera.io/library/minimap2:2.24--10f41356915d8f5c
+    container 'oras://community.wave.seqera.io/library/minimap2:2.24--10f41356915d8f5c'
 
     input:
     tuple val(meta), path(fasta)
