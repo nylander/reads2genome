@@ -4,11 +4,12 @@ process MINIMAP2_ALIGN {
 
     // Note: the versions here need to match the versions used in the mulled container below and minimap2/index
     // modified input requirements, explicitly emit BAM file, modified samtools steps
-    conda "bioconda::minimap2=2.24 bioconda::samtools=1.14"
+    //conda "bioconda::minimap2=2.24 bioconda::samtools=1.14"
+    conda "bioconda::minimap2=2.31 bioconda::samtools=1.25"
     //container "${ workflow.containerEngine == 'singularity' && !task.ext.singularity_pull_docker_container ?
     //    'https://depot.galaxyproject.org/singularity/mulled-v2-66534bcbb7031a148b13e2ad42583020b9cd25c4:1679e915ddb9d6b4abda91880c4b48857d471bd8-0' :
     //    'biocontainers/mulled-v2-66534bcbb7031a148b13e2ad42583020b9cd25c4:1679e915ddb9d6b4abda91880c4b48857d471bd8-0' }"
-    container 'oras://community.wave.seqera.io/library/samtools:1.14--4dc42f8fd88e4804'
+    container 'oras://community.wave.seqera.io/library/minimap2_samtools:df07ddf569a109a3'
 
     input:
     tuple val(meta), path(index), path(reads)
