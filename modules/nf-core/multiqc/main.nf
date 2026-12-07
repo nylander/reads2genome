@@ -2,9 +2,10 @@ process MULTIQC {
     label 'process_single'
 
     conda "bioconda::multiqc=1.14"
-    container "${ workflow.containerEngine == 'singularity' && !task.ext.singularity_pull_docker_container ?
-        'https://depot.galaxyproject.org/singularity/multiqc:1.14--pyhdfd78af_0' :
-        'biocontainers/multiqc:1.14--pyhdfd78af_0' }"
+    //container "${ workflow.containerEngine == 'singularity' && !task.ext.singularity_pull_docker_container ?
+    //    'https://depot.galaxyproject.org/singularity/multiqc:1.14--pyhdfd78af_0' :
+    //    'biocontainers/multiqc:1.14--pyhdfd78af_0' }"
+    container oras://community.wave.seqera.io/library/multiqc:1.14--b06fffaa12280f5e
 
     input:
     path multiqc_files, stageAs: "?/*"

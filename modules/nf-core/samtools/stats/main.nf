@@ -3,9 +3,10 @@ process SAMTOOLS_STATS {
     label 'process_single'
 
     conda "bioconda::samtools=1.17"
-    container "${ workflow.containerEngine == 'singularity' && !task.ext.singularity_pull_docker_container ?
-        'https://depot.galaxyproject.org/singularity/samtools:1.17--h00cdaf9_0' :
-        'biocontainers/samtools:1.17--h00cdaf9_0' }"
+    //container "${ workflow.containerEngine == 'singularity' && !task.ext.singularity_pull_docker_container ?
+    //    'https://depot.galaxyproject.org/singularity/samtools:1.17--h00cdaf9_0' :
+    //    'biocontainers/samtools:1.17--h00cdaf9_0' }"
+    container oras://community.wave.seqera.io/library/samtools:1.17--d4189494a7cea8e7
 
     input:
     tuple val(meta), path(input), path(input_index)

@@ -5,9 +5,10 @@ process MEDAKA {
     // add gunzip command because won't take in .gz fasta files
 
     conda "bioconda::medaka=1.4.4"
-    container "${ workflow.containerEngine == 'singularity' && !task.ext.singularity_pull_docker_container ?
-        'https://depot.galaxyproject.org/singularity/medaka:1.4.4--py38h130def0_0' :
-        'biocontainers/medaka:1.4.4--py38h130def0_0' }"
+    //container "${ workflow.containerEngine == 'singularity' && !task.ext.singularity_pull_docker_container ?
+    //    'https://depot.galaxyproject.org/singularity/medaka:1.4.4--py38h130def0_0' :
+    //    'biocontainers/medaka:1.4.4--py38h130def0_0' }"
+    container oras://community.wave.seqera.io/library/medaka:1.4.4--a083ef4795fd6ad4
 
     input:
     tuple val(meta), path(reads), path(assembly)

@@ -3,9 +3,10 @@ process SPADES {
     label 'process_high'
 
     conda "bioconda::spades=3.15.5"
-    container "${ workflow.containerEngine == 'singularity' && !task.ext.singularity_pull_docker_container ?
-        'https://depot.galaxyproject.org/singularity/spades:3.15.5--h95f258a_1' :
-        'biocontainers/spades:3.15.5--h95f258a_1' }"
+    //container "${ workflow.containerEngine == 'singularity' && !task.ext.singularity_pull_docker_container ?
+    //    'https://depot.galaxyproject.org/singularity/spades:3.15.5--h95f258a_1' :
+    //    'biocontainers/spades:3.15.5--h95f258a_1' }"
+    container oras://community.wave.seqera.io/library/spades:3.15.5--f421d0adc7eb745b
 
     input:
     tuple val(meta), path(reads)

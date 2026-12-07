@@ -5,9 +5,10 @@ process FLYE {
     // process high memory and modified output to include flye in output file names
 
     conda "bioconda::flye=2.9"
-    container "${ workflow.containerEngine == 'singularity' && !task.ext.singularity_pull_docker_container ?
-        'https://depot.galaxyproject.org/singularity/flye:2.9--py39h6935b12_1' :
-        'biocontainers/flye:2.9--py39h6935b12_1' }"
+    //container "${ workflow.containerEngine == 'singularity' && !task.ext.singularity_pull_docker_container ?
+    //    'https://depot.galaxyproject.org/singularity/flye:2.9--py39h6935b12_1' :
+    //    'biocontainers/flye:2.9--py39h6935b12_1' }"
+    container oras://community.wave.seqera.io/library/flye:2.9--84a589f685e3a24e
 
     input:
     tuple val(meta), path(reads)

@@ -3,9 +3,10 @@ process NANOPLOT {
     label 'process_low'
 
     conda "bioconda::nanoplot=1.41.0"
-    container "${ workflow.containerEngine == 'singularity' && !task.ext.singularity_pull_docker_container ?
-        'https://depot.galaxyproject.org/singularity/nanoplot:1.41.0--pyhdfd78af_0' :
-        'biocontainers/nanoplot:1.41.0--pyhdfd78af_0' }"
+    //container "${ workflow.containerEngine == 'singularity' && !task.ext.singularity_pull_docker_container ?
+    //    'https://depot.galaxyproject.org/singularity/nanoplot:1.41.0--pyhdfd78af_0' :
+    //    'biocontainers/nanoplot:1.41.0--pyhdfd78af_0' }"
+    container oras://community.wave.seqera.io/library/nanoplot:1.41.0--8cbf42c27083b46f
 
     input:
     tuple val(meta), path(fastq)
