@@ -8,7 +8,7 @@ process PORECHOP_ABI {
     //container "${ workflow.containerEngine == 'singularity' && !task.ext.singularity_pull_docker_container ?
     //    'https://depot.galaxyproject.org/singularity/porechop_abi:0.5.0--py38he0f268d_2':
     //    'biocontainers/porechop_abi:0.5.0--py38he0f268d_2' }"
-    container oras://community.wave.seqera.io/library/porechop_abi:0.5.0--3e9ce3e1d8b0b8b8
+    container 'oras://community.wave.seqera.io/library/porechop_abi:0.5.0--3e9ce3e1d8b0b8b8'
 
     input:
     tuple val(meta), path(reads)

@@ -7,7 +7,7 @@ process QUAST {
     //container "${ workflow.containerEngine == 'singularity' && !task.ext.singularity_pull_docker_container ?
     //    'https://depot.galaxyproject.org/singularity/quast:5.2.0--py39pl5321h2add14b_1' :
     //    'biocontainers/quast:5.2.0--py39pl5321h2add14b_1' }"
-    container oras://community.wave.seqera.io/library/quast:5.2.0--e6df8e83e4d023e2
+    container 'oras://community.wave.seqera.io/library/quast:5.2.0--e6df8e83e4d023e2'
 
     input:
     path("*")

@@ -6,7 +6,7 @@ process HIFIASM {
     //container "${ workflow.containerEngine == 'singularity' && !task.ext.singularity_pull_docker_container ?
     //    'https://depot.galaxyproject.org/singularity/hifiasm:0.18.5--h5b5514e_0' :
     //    'biocontainers/hifiasm:0.18.5--h5b5514e_0' }"
-    container oras://community.wave.seqera.io/library/hifiasm:0.18.5--5d3ede5ac90735da
+    container 'oras://community.wave.seqera.io/library/hifiasm:0.18.5--5d3ede5ac90735da'
 
     input:
     tuple val(meta), path(reads)

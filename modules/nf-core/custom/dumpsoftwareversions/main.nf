@@ -6,7 +6,7 @@ process CUSTOM_DUMPSOFTWAREVERSIONS {
     //container "${ workflow.containerEngine == 'singularity' && !task.ext.singularity_pull_docker_container ?
     //    'https://depot.galaxyproject.org/singularity/multiqc:1.14--pyhdfd78af_0' :
     //    'biocontainers/multiqc:1.14--pyhdfd78af_0' }"
-    container oras://community.wave.seqera.io/library/pip_multiqc:82afd6bbb4368461
+    container 'oras://community.wave.seqera.io/library/pip_multiqc:82afd6bbb4368461'
 
     input:
     path versions

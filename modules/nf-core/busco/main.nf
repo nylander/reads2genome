@@ -8,7 +8,7 @@ process BUSCO {
     //container "${ workflow.containerEngine == 'singularity' && !task.ext.singularity_pull_docker_container ?
     //    'https://depot.galaxyproject.org/singularity/busco:5.4.3--pyhdfd78af_0':
     //    'biocontainers/busco:5.4.3--pyhdfd78af_0' }"
-    container oras://community.wave.seqera.io/library/busco:5.4.3--858ffd39a8ed9914
+    container 'oras://community.wave.seqera.io/library/busco:5.4.3--858ffd39a8ed9914'
 
     input:
     tuple val(meta), path('tmp_input/*')
