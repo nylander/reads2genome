@@ -81,6 +81,8 @@ If `-profile` is not specified, the pipeline will run locally and expect all sof
 
 Specify this when restarting the pipeline from a previously failed run, updated part of the pipeline, or additional samples. Nextflow will use cached results from any pipeline steps where the inputs are the same, continuing from where it got to previously. For the input to be considered the same, not only the names of the files must be identical but all the files' contents as well.
 
+If `CUSTOM_DUMPSOFTWAREVERSIONS` fails to parse `collated_versions.yml`, inspect the reported line. An entry such as `quast: WARNING: 5.3.0` means a warning from `quast.py --version` was included in the version value. Update to pipeline code that extracts only the `QUAST v...` banner, then rerun the original command with `-resume`, keeping the original work directory and `.nextflow` cache. The changed QUAST task will rerun to regenerate valid version metadata; do not edit the temporary collated file.
+
 #### `-c`
 
 Specify the path to a specific config file.
