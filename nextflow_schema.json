@@ -174,9 +174,6 @@
             "$ref": "#/definitions/email_options"
         },
         {
-            "$ref": "#/definitions/max_job_request_options"
-        },
-        {
             "$ref": "#/definitions/generic_options"
         },
         {
