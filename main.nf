@@ -15,8 +15,7 @@ nextflow.enable.dsl = 2
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 */
 
-WorkflowMain.initialize(workflow, params, log)
-
+// We can not use if statements anymore. These conditional loads could possible better be handled by using different entry points
 if (params.platform == 'illumina') {
     include { ILLUMINA } from './workflows/illumina'
 } else if (params.platform == 'nanopore') {
@@ -26,6 +25,7 @@ if (params.platform == 'illumina') {
 }
 
 workflow ARCADIASCIENCE_READS2GENOME {
+    WorkflowMain.initialize(workflow, params, log)
     if (params.platform == 'illumina') {
         ILLUMINA()
     } else if (params.platform == 'nanopore') {
