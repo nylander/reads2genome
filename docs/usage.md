@@ -83,6 +83,8 @@ Specify this when restarting the pipeline from a previously failed run, updated 
 
 If `CUSTOM_DUMPSOFTWAREVERSIONS` fails to parse `collated_versions.yml`, inspect the reported line. An entry such as `quast: WARNING: 5.3.0` means a warning from `quast.py --version` was included in the version value. Update to pipeline code that extracts only the `QUAST v...` banner, then rerun the original command with `-resume`, keeping the original work directory and `.nextflow` cache. The changed QUAST task will rerun to regenerate valid version metadata; do not edit the temporary collated file.
 
+QUAST runs separately for each sample without a reference genome. MultiQC includes the resulting per-sample reports.
+
 #### `-c`
 
 Specify the path to a specific config file.

@@ -79,9 +79,11 @@ workflow ILLUMINA {
 
     // QUAST on assemblies
     QUAST (
-        ch_assemblies.map{it -> it[1]}.collect()
+        ch_assemblies,
+        [[:], []],
+        [[:], []]
     )
-    ch_versions = ch_versions.mix(QUAST.out.versions)
+    ch_versions = ch_versions.mix(QUAST.out.versions_quast.map { process, tool, version -> "\"${process}\":\n    ${tool}: ${version}\n" })
 
     // BUSCO check
     BUSCO (
@@ -112,7 +114,7 @@ workflow ILLUMINA {
     ch_multiqc_files = ch_multiqc_files.mix(CUSTOM_DUMPSOFTWAREVERSIONS.out.mqc_yml.collect())
     ch_multiqc_files = ch_multiqc_files.mix(FASTP.out.json.collect{it[1]}.ifEmpty([]))
     ch_multiqc_files = ch_multiqc_files.mix(BUSCO.out.short_summaries_txt.collect{it[1]}.ifEmpty([]))
-    ch_multiqc_files = ch_multiqc_files.mix(QUAST.out.results.collect().ifEmpty([]))
+    ch_multiqc_files = ch_multiqc_files.mix(QUAST.out.results.collect{it[1]}.ifEmpty([]))
     ch_multiqc_files = ch_multiqc_files.mix(MAPPING.out.ch_stats.collect().ifEmpty([]))
 
     MULTIQC(

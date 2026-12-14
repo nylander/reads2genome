@@ -110,9 +110,11 @@ workflow NANOPORE {
 
     // QUAST qc on assemblies
     QUAST (
-        ch_polished_assembly.map{it -> it[1]}.collect()
+        ch_polished_assembly,
+        [[:], []],
+        [[:], []]
     )
-    ch_versions = ch_versions.mix(QUAST.out.versions)
+    ch_versions = ch_versions.mix(QUAST.out.versions_quast.map { process, tool, version -> "\"${process}\":\n    ${tool}: ${version}\n" })
 
     // dump software versions
     CUSTOM_DUMPSOFTWAREVERSIONS (
@@ -127,7 +129,7 @@ workflow NANOPORE {
     ch_multiqc_files = ch_multiqc_files.mix(ch_workflow_summary.collectFile(name: 'workflow_summary_mqc.yaml'))
     ch_multiqc_files = ch_multiqc_files.mix(CUSTOM_DUMPSOFTWAREVERSIONS.out.mqc_yml.collect())
     ch_multiqc_files = ch_multiqc_files.mix(NANOPLOT.out.txt.collect().ifEmpty([]))
-    ch_multiqc_files = ch_multiqc_files.mix(QUAST.out.results.collect().ifEmpty([]))
+    ch_multiqc_files = ch_multiqc_files.mix(QUAST.out.results.collect{it[1]}.ifEmpty([]))
     ch_multiqc_files = ch_multiqc_files.mix(BUSCO.out.short_summaries_txt.collect{it[1]}.ifEmpty([]))
     ch_multiqc_files = ch_multiqc_files.mix(MAPPING.out.ch_stats.collect().ifEmpty([]))
 
