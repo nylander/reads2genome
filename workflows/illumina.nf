@@ -72,10 +72,12 @@ workflow ILLUMINA {
 
     // assembly
     SPADES (
-        ch_qced_reads
+        ch_qced_reads.map { meta, reads -> [ meta, reads, [], [] ] },
+        [],
+        []
     )
     ch_assemblies = SPADES.out.contigs
-    ch_versions = ch_versions.mix(SPADES.out.versions)
+    ch_versions = ch_versions.mix(SPADES.out.versions_spades.map { process, tool, version -> "\"${process}\":\n    ${tool}: ${version}\n" })
 
     // QUAST on assemblies
     QUAST (
@@ -99,6 +101,7 @@ workflow ILLUMINA {
         ch_assemblies,
         ch_reads
     )
+    ch_versions = ch_versions.mix(MAPPING.out.versions)
 
     // dump software versions
     CUSTOM_DUMPSOFTWAREVERSIONS (
