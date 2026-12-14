@@ -1,6 +1,6 @@
 # Arcadia-Science/reads2genome
 
-[![Nextflow](https://img.shields.io/badge/nextflow%20DSL2-%E2%89%A522.10.1-23aa62.svg)](https://www.nextflow.io/)
+[![Nextflow](https://img.shields.io/badge/nextflow%20DSL2-%E2%89%A525.04.8-23aa62.svg)](https://www.nextflow.io/)
 [![run with conda](http://img.shields.io/badge/run%20with-conda-3EB049?labelColor=000000&logo=anaconda)](https://docs.conda.io/en/latest/)
 [![run with docker](https://img.shields.io/badge/run%20with-docker-0db7ed?labelColor=000000&logo=docker)](https://www.docker.com/)
 [![run with singularity](https://img.shields.io/badge/run%20with-singularity-1d355c.svg?labelColor=000000)](https://sylabs.io/docs/)
@@ -19,7 +19,7 @@ The workflow supports reads in `.fastq` format from either Illumina, Nanopore, o
 
 ## Quick start
 
-1. Install Nextflow (>=22.10.1)
+1. Install Nextflow (>=25.04.8)
 
 2. Install Docker, Singularity (you can follow this tutorial), or Conda. You can use conda to install Nextflow itself but use it for managing software within pipelines as a last resort. We recommend using Docker if possible as this has been tested most frequently. See the nf-core docs) for more information.
 

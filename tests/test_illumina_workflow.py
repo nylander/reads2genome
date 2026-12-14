@@ -31,7 +31,7 @@ class IlluminaWorkflowTest(unittest.TestCase):
                 "quast.py": "echo 'QUAST v5.3.0'",
                 "multiqc": "echo 'multiqc 1.35'",
                 "busco": (
-                    "if [ \"${1:-}\" = --version ]; then echo 'BUSCO 5.4.3'; exit; fi\n"
+                    "if [ \"${1:-}\" = --version ]; then echo 'BUSCO 6.1.0'; exit; fi\n"
                     "mkdir -p sample-bacteria_odb10-busco/run\n"
                     "touch sample-bacteria_odb10-busco/batch_summary.txt\n"
                     "touch sample-bacteria_odb10-busco/run/short_summary.test.{json,txt}"
@@ -69,5 +69,5 @@ class IlluminaWorkflowTest(unittest.TestCase):
             versions_files = {path.resolve() for path in (workdir / "work").rglob("collated_versions.yml")}
             self.assertEqual(len(versions_files), 1)
             versions = versions_files.pop().read_text()
-            for entry in ('SPADES":\n    spades: 4.3.0\n', 'MINIMAP2_INDEX":', 'MINIMAP2_ALIGN":', 'SAMTOOLS_STATS":'):
+            for entry in ('SPADES":\n    spades: 4.3.0\n', 'BUSCO_BUSCO":\n    busco: 6.1.0\n', 'MINIMAP2_INDEX":', 'MINIMAP2_ALIGN":', 'SAMTOOLS_STATS":'):
                 self.assertIn(entry, versions)

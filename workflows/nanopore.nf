@@ -40,7 +40,7 @@ include { PORECHOP_ABI                                      } from '../modules/n
 include { FLYE                                              } from '../modules/nf-core/flye/main'
 include { HIFIASM                                           } from '../modules/nf-core/hifiasm/main'
 include { MEDAKA                                            } from '../modules/nf-core/medaka/main'
-include { BUSCO                                             } from '../modules/nf-core/busco/main'
+include { BUSCO_BUSCO                                       } from '../modules/nf-core/busco/busco/main'
 include { QUAST                                             } from '../modules/nf-core/quast/main'
 include { CUSTOM_DUMPSOFTWAREVERSIONS                       } from '../modules/nf-core/custom/dumpsoftwareversions/main'
 include { MULTIQC                                           } from '../modules/nf-core/multiqc/main'
@@ -93,13 +93,17 @@ workflow NANOPORE {
     ch_polished_assembly = MEDAKA.out.assembly
 
     // quality check assembly with busco
-    BUSCO (
+    BUSCO_BUSCO (
         ch_polished_assembly,
+        params.mode,
         params.lineage,
         [],
-        []
+        [],
+        false
     )
-    ch_versions = ch_versions.mix(BUSCO.out.versions)
+    ch_versions = ch_versions.mix(BUSCO_BUSCO.out.versions_busco.map { process, tool, version -> "\"${process}\":\n    ${tool}: ${version}\n" })
+    BUSCO_BUSCO.out.batch_summary_failed.mix(BUSCO_BUSCO.out.batch_summary_no_genes)
+        .subscribe { meta, summary -> error("BUSCO failed for ${meta.id}; see ${summary}:\n${summary.text}") }
 
     // mapping subworkflow
     MAPPING (
@@ -130,7 +134,7 @@ workflow NANOPORE {
     ch_multiqc_files = ch_multiqc_files.mix(CUSTOM_DUMPSOFTWAREVERSIONS.out.mqc_yml.collect())
     ch_multiqc_files = ch_multiqc_files.mix(NANOPLOT.out.txt.collect().ifEmpty([]))
     ch_multiqc_files = ch_multiqc_files.mix(QUAST.out.results.collect{it[1]}.ifEmpty([]))
-    ch_multiqc_files = ch_multiqc_files.mix(BUSCO.out.short_summaries_txt.collect{it[1]}.ifEmpty([]))
+    ch_multiqc_files = ch_multiqc_files.mix(BUSCO_BUSCO.out.short_summaries_txt.collect{it[1]}.ifEmpty([]))
     ch_multiqc_files = ch_multiqc_files.mix(MAPPING.out.ch_stats.collect().ifEmpty([]))
 
     MULTIQC(
