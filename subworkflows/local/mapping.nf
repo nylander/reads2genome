@@ -28,9 +28,13 @@ workflow MAPPING {
     ch_align_bam = MINIMAP2_ALIGN.out.bam.join(MINIMAP2_ALIGN.out.index)
 
     // get samtools stats
-    SAMTOOLS_STATS(ch_align_bam, assembly)
-    ch_stats = SAMTOOLS_STATS.out.stats
-    ch_versions = ch_versions.mix(SAMTOOLS_STATS.out.versions)
+    ch_stats_input = ch_align_bam.join(assembly).multiMap { meta, bam, bai, fasta ->
+        alignment: [meta, bam, bai]
+        reference: [meta, fasta, []]
+    }
+    SAMTOOLS_STATS(ch_stats_input.alignment, ch_stats_input.reference)
+    ch_stats = SAMTOOLS_STATS.out.stats.map { meta, stats -> stats }
+    ch_versions = ch_versions.mix(SAMTOOLS_STATS.out.versions_samtools.map { process, tool, version -> "\"${process}\":\n    ${tool}: ${version}\n" })
 
     emit:
     ch_index
