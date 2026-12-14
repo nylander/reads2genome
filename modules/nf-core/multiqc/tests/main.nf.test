@@ -1,0 +1,199 @@
+nextflow_process {
+
+    name "Test Process MULTIQC"
+    script "../main.nf"
+    process "MULTIQC"
+
+    tag "modules"
+    tag "modules_nfcore"
+    tag "multiqc"
+
+    config "./nextflow.config"
+
+    test("sarscov2 single-end [fastqc]") {
+
+        when {
+            process {
+                """
+                input[0] = channel.of([
+                    [ id: 'FASTQC' ],
+                    file(params.modules_testdata_base_path + 'genomics/sarscov2/illumina/fastqc/test_fastqc.zip', checkIfExists: true),
+                    [],
+                    [],
+                    [],
+                    []
+                ])
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert snapshot(
+                sanitizeOutput(process.out).collectEntries { key, val ->
+                        // sanitizeOutput already expanded the data and plots directories into file lists
+                        if (key == "data") {
+                            return [key, val.collect { [it[1].collect { file(it.toString()).name }] }]
+                        }
+                        else if (key == "plots") {
+                            return [key, val.collect { meta, plots -> ["pdf", "png", "svg"].collectMany { ext ->
+                                [ext, plots.flatten().findAll { file(it.toString()).parentFile.name == ext }.collect { file(it.toString()).name }]
+                            } }]
+                        }
+                        else if (key == "report") {
+                            return [key, file(val[0][1].toString()).name]
+                        }
+                        return [key, val]
+                    }
+            ).match()
+        }
+    }
+
+    test("sarscov2 single-end [fastqc] - custom prefix") {
+        config "./custom_prefix.config"
+
+        when {
+            process {
+                """
+                input[0] = channel.of([
+                    [ id: 'FASTQC' ],
+                    file(params.modules_testdata_base_path + 'genomics/sarscov2/illumina/fastqc/test_fastqc.zip', checkIfExists: true),
+                    [],
+                    [],
+                    [],
+                    []
+                ])
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert snapshot(
+                sanitizeOutput(process.out).collectEntries { key, val ->
+                        // sanitizeOutput already expanded the data and plots directories into file lists
+                        if (key == "data") {
+                            return [key, val.collect { [it[1].collect { file(it.toString()).name }] }]
+                        }
+                        else if (key == "plots") {
+                            return [key, val.collect { meta, plots -> ["pdf", "png", "svg"].collectMany { ext ->
+                                [ext, plots.flatten().findAll { file(it.toString()).parentFile.name == ext }.collect { file(it.toString()).name }]
+                            } }]
+                        }
+                        else if (key == "report") {
+                            return [key, file(val[0][1].toString()).name]
+                        }
+                        return [key, val]
+                    }
+            ).match()
+        }
+    }
+
+    test("sarscov2 single-end [fastqc] [config]") {
+
+        when {
+            process {
+                """
+                input[0] = channel.of([
+                    [ id: 'FASTQC' ],
+                    file(params.modules_testdata_base_path + 'genomics/sarscov2/illumina/fastqc/test_fastqc.zip', checkIfExists: true),
+                    file("https://raw.githubusercontent.com/nf-core/seqinspector/1.0.0/assets/multiqc_config.yml", checkIfExists: true),
+                    [],
+                    [],
+                    []
+                ])
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert snapshot(
+                sanitizeOutput(process.out).collectEntries { key, val ->
+                        // sanitizeOutput already expanded the data and plots directories into file lists
+                        if (key == "data") {
+                            return [key, val.collect { [it[1].collect { file(it.toString()).name }] }]
+                        }
+                        else if (key == "plots") {
+                            return [key, val.collect { meta, plots -> ["pdf", "png", "svg"].collectMany { ext ->
+                                [ext, plots.flatten().findAll { file(it.toString()).parentFile.name == ext }.collect { file(it.toString()).name }]
+                            } }]
+                        }
+                        else if (key == "report") {
+                            return [key, file(val[0][1].toString()).name]
+                        }
+                        return [key, val]
+                    }
+            ).match()
+        }
+    }
+
+    test("sarscov2 single-end [fastqc] [multiple configs]") {
+
+        when {
+            process {
+                """
+                input[0] = channel.of([
+                    [ id: 'FASTQC' ],
+                    file(params.modules_testdata_base_path + 'genomics/sarscov2/illumina/fastqc/test_fastqc.zip', checkIfExists: true),
+                    [
+                        file("https://raw.githubusercontent.com/nf-core/seqinspector/1.0.0/assets/multiqc_config.yml", checkIfExists: true),
+                        file("https://raw.githubusercontent.com/nf-core/seqinspector/1.0.0/assets/multiqc_config.yml", checkIfExists: true)
+                    ],
+                    [],
+                    [],
+                    []
+                ])
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert snapshot(
+                sanitizeOutput(process.out).collectEntries { key, val ->
+                        // sanitizeOutput already expanded the data and plots directories into file lists
+                        if (key == "data") {
+                            return [key, val.collect { [it[1].collect { file(it.toString()).name }] }]
+                        }
+                        else if (key == "plots") {
+                            return [key, val.collect { meta, plots -> ["pdf", "png", "svg"].collectMany { ext ->
+                                [ext, plots.flatten().findAll { file(it.toString()).parentFile.name == ext }.collect { file(it.toString()).name }]
+                            } }]
+                        }
+                        else if (key == "report") {
+                            return [key, file(val[0][1].toString()).name]
+                        }
+                        return [key, val]
+                    }
+            ).match()
+        }
+    }
+
+    test("sarscov2 single-end [fastqc] - stub") {
+
+        options "-stub"
+
+        when {
+            process {
+                """
+                input[0] = channel.of([
+                    [ id: 'FASTQC' ],
+                    file(params.modules_testdata_base_path + 'genomics/sarscov2/illumina/fastqc/test_fastqc.zip', checkIfExists: true),
+                    [],
+                    [],
+                    [],
+                    []
+                ])
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out)).match() }
+            )
+        }
+    }
+}
