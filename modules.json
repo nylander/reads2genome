@@ -5,9 +5,9 @@
         "https://github.com/nf-core/modules.git": {
             "modules": {
                 "nf-core": {
-                    "busco": {
+                    "busco/busco": {
                         "branch": "master",
-                        "git_sha": "911696ea0b62df80e900ef244d7867d177971f73",
+                        "git_sha": "478bcbf82f300e891dc33c6303b42be70f88c3ca",
                         "installed_by": ["modules"]
                     },
                     "custom/dumpsoftwareversions": {

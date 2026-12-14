@@ -16,7 +16,7 @@ For each assembly, QC stats are reported from `QUAST`. Due to input/output requi
 
 ### BUSCO QC
 
-For each assembly, lineage specific QC stats are reported. By default the `auto` option is ran where the best fitting lineage is selected. For each assembly, a `*.batch_summary.txt` and `short_summary` file are produced. The former gives a general summary of the `BUSCO `results where the `short_summary` file gives more specifics on number of BUSCOs found, number that were searched against, and the versions of the dependencies.
+For each assembly, BUSCO reports lineage-specific QC statistics using the lineage supplied with `--lineage`. The `*.batch_summary.txt` file summarizes the results, while the `short_summary` files provide details including counts and dependency versions. The BUSCO output directory and log are also published. A run fails if BUSCO reports a failed analysis or finds no genes.
 
 ### Minimap2 mapping
 
