@@ -14,7 +14,7 @@ workflow MAPPING {
 
     // build index
     MINIMAP2_INDEX(assembly)
-    ch_versions = ch_versions.mix(MINIMAP2_INDEX.out.versions_minimap2.map { process, tool, version -> "\"${process}\":\n    ${tool}: ${version}" })
+    ch_versions = ch_versions.mix(MINIMAP2_INDEX.out.versions_minimap2.map { process, tool, version -> "\"${process}\":\n    ${tool}: ${version}\n" })
     ch_index = MINIMAP2_INDEX.out.index
 
     // match index to corresponding reads
@@ -24,7 +24,7 @@ workflow MAPPING {
 
     // align reads to index, output sorted and indexed BAM
     MINIMAP2_ALIGN(ch_reads, ch_ref, true, 'bai', false, false)
-    ch_versions = ch_versions.mix(MINIMAP2_ALIGN.out.versions_minimap2.map { process, tool, version -> "\"${process}\":\n    ${tool}: ${version}" })
+    ch_versions = ch_versions.mix(MINIMAP2_ALIGN.out.versions_minimap2.map { process, tool, version -> "\"${process}\":\n    ${tool}: ${version}\n" })
     ch_align_bam = MINIMAP2_ALIGN.out.bam.join(MINIMAP2_ALIGN.out.index)
 
     // get samtools stats

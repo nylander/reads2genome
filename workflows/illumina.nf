@@ -69,7 +69,7 @@ workflow ILLUMINA {
         false
     )
     ch_qced_reads = FASTP.out.reads
-    ch_versions = ch_versions.mix(FASTP.out.versions_fastp.map { process, tool, version -> "\"${process}\":\n    ${tool}: ${version}" })
+    ch_versions = ch_versions.mix(FASTP.out.versions_fastp.map { process, tool, version -> "\"${process}\":\n    ${tool}: ${version}\n" })
 
     // assembly
     SPADES (
