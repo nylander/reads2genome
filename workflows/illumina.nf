@@ -63,12 +63,13 @@ workflow ILLUMINA {
 
     // adapter removal and QC
     FASTP (
-        ch_reads,
+        ch_reads.map { meta, reads -> [ meta, reads, [] ] },
+        false,
         params.fastp_save_trimmed_fail,
-        []
+        false
     )
     ch_qced_reads = FASTP.out.reads
-    ch_versions = ch_versions.mix(FASTP.out.versions)
+    ch_versions = ch_versions.mix(FASTP.out.versions_fastp.map { process, tool, version -> "\"${process}\":\n    ${tool}: ${version}" })
 
     // assembly
     SPADES (
