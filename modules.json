@@ -82,7 +82,7 @@
                     },
                     "spades": {
                         "branch": "master",
-                        "git_sha": "911696ea0b62df80e900ef244d7867d177971f73",
+                        "git_sha": "7856059a332d5d79c7de61221c88f2fb1efae1f4",
                         "installed_by": ["modules"]
                     }
                 }
